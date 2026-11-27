@@ -44,7 +44,7 @@ ggplot(scab, aes(X, Y)) +
   geom_line(data = grid, aes(y = fit)) +
   geom_line(data = filter(grid, approx <= 60), aes(y = approx), linetype = "dashed") +
   labs(x = "Inoculum density (spores/ml)", y = "Lesions per plant") +
-  theme_minimal(base_family = "Sarabun")
+  theme_minimal(base_family = "Google Sans")
 ```
 
 @eq-negexp มีสมบัติที่น่าสนใจเมื่อเลขชี้กำลังมีค่าน้อย แสดงได้ว่า $\exp(-\beta X) \approx 1 - \beta X$ เมื่อ $\beta X$ มีค่าน้อย ซึ่งทำให้ $Y \approx \kappa\beta X$ นั่นคือที่ความหนาแน่นของสปอร์ต่ำ disease intensity กับปริมาณเชื้อมีความสัมพันธ์เป็นเส้นตรงโดยประมาณ จุดตัดแกนเป็น 0 (ไม่มีสปอร์ ไม่มีโรค) และความชันเท่ากับ $\kappa\beta$ ในตัวอย่างของต้นฉบับ ความชันประมาณได้เป็น $88.3 \times 5.8 \times 10^{-5} \approx 0.0051$ เส้นตรงนี้ทับกับค่าฟิตของ @eq-negexp ที่ $X$ ต่ำ (@fig-model-inoculum เส้นประ) ความสัมพันธ์เชิงเส้นนี้มีความหมายทางระบาดวิทยา เพราะความหนาแน่นของเชื้อตั้งต้นในการระบาดจริงน่าจะต่ำกว่าในการทดลองปลูกเชื้อมาก
@@ -111,7 +111,7 @@ ggplot(bind_rows(seg3, seg2), aes(t, Z, linetype = model)) +
   annotate("text", x = c(5, 28, 15), y = 34, label = c("alpha[0]", "alpha[1]", "alpha"),
            parse = TRUE, hjust = -0.2) +
   labs(x = "Predictor", y = "Response", linetype = NULL) +
-  theme_minimal(base_family = "Sarabun") +
+  theme_minimal(base_family = "Google Sans") +
   theme(legend.position = "bottom")
 ```
 <!-- พี่ต้นข้าว: วาดใหม่ด้วย R แทนภาพสแกน fig3-img21 ค่าพารามิเตอร์เลือกเพื่อการสาธิต -->
@@ -228,7 +228,7 @@ ggplot(mapping = aes(t, value / 1e6)) +
   geom_line(data = curves, aes(linetype = model)) +
   facet_wrap(~ part, ncol = 1, scales = "free_y") +
   labs(x = "Days after first observed spore", y = "Millions of spores", linetype = NULL) +
-  theme_minimal(base_family = "Sarabun") +
+  theme_minimal(base_family = "Google Sans") +
   theme(legend.position = "bottom")
 ```
 <!-- พี่ต้นข้าว: รวมภาพสแกน fig3-img16 และ fig3-img19 ของต้นฉบับ (สองรูป แต่ละรูปมีสองกรอบ) เป็นรูปเดียวที่มีทั้งสี่โมเดล วาดจากข้อมูลจริง -->

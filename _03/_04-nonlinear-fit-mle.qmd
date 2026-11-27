@@ -98,7 +98,7 @@ ggplot(shapes, aes(X, y, linetype = curve)) +
   geom_line() +
   facet_wrap(~ panel) +
   labs(x = "X", y = "y", linetype = NULL) +
-  theme_minimal(base_family = "Sarabun") +
+  theme_minimal(base_family = "Google Sans") +
   theme(legend.position = "bottom")
 ```
 <!-- พี่ต้นข้าว: วาดใหม่ด้วย R แทนภาพสแกน fig3-img13 ค่า λ และ β ในต้นฉบับพี่อ่านจากภาพไม่ได้ จึงเลือกค่าเพื่อการสาธิตและระบุไว้ในคำบรรยายรูป -->
@@ -125,7 +125,7 @@ ggplot(mapping = aes(X, value)) +
   geom_point(data = nls_points, shape = 1) +
   facet_wrap(~ part, ncol = 1, scales = "free_y") +
   labs(x = "Cumulative precipitation (cm)", y = NULL) +
-  theme_minimal(base_family = "Sarabun")
+  theme_minimal(base_family = "Google Sans")
 ```
 <!-- พี่ต้นข้าว: วาดใหม่ด้วย R จากข้อมูลจริงแทนภาพสแกน fig3-img12 -->
 
