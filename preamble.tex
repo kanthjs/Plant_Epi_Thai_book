@@ -29,3 +29,8 @@
 %    ปรับตัวเลขตามรสนิยมได้เลย
 \setlength{\parindent}{1.5em}
 \setlength{\parskip}{0.3em plus 0.1em}
+
+% 6) citation/เชิงอรรถที่ขอบซึ่งอยู่ใน callout (tcolorbox) ถูกแปลงเป็น \marginpar
+%    ซึ่งเป็น float วางในกล่องไม่ได้ (LaTeX Error: Float(s) lost)
+%    ภายในกล่องจึงให้ใช้ \marginnote (ไม่ใช่ float) แทน
+\AddToHook{env/tcolorbox/begin}{\let\marginpar\marginnote}

@@ -10,7 +10,7 @@ book:
   date-format: "D MMMM YYYY"
   repo-url: https://github.com/kanthjs/Plant_Epi_Thai_book
   repo-actions: [edit, issue]
-  downloads: [pdf]          # ปุ่มดาวน์โหลด PDF บนฉบับเว็บ
+  # downloads: [pdf]        # ปุ่มดาวน์โหลด PDF บนฉบับเว็บ (ปิดชั่วคราวจนกว่า PDF render ผ่าน)
   search: true
   page-navigation: true     # ปุ่มบทก่อนหน้า/ถัดไป ท้ายหน้า
   sidebar:
@@ -110,7 +110,7 @@ format:
     fontsize: 11pt
     linestretch: 1.45
     # ฟอนต์ไทยอ่านจากไฟล์ใน fonts/
-    mainfont: "Google Sans"
+    mainfont: "GoogleSans"
     mainfontoptions: &googlesans
       - Path=./fonts/
       - Extension=.ttf
@@ -118,7 +118,7 @@ format:
       - BoldFont=*-Bold
       - ItalicFont=*-Italic
       - BoldItalicFont=*-Bold
-    sansfont: "Google Sans"
+    sansfont: "GoogleSans"
     sansfontoptions: *googlesans
     # DejaVu Sans Mono และ Latin Modern Math มากับ TinyTeX (tlmgr: dejavu, lm-math)
     monofont: "DejaVuSansMono"
