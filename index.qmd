@@ -3,7 +3,7 @@
 <!-- หน้าตัวอย่าง: โครงคล้ายหน้าแรกของ r4pde.net (ปก + ข้อความต้อนรับ + วิธีใช้เล่ม + สัญญาอนุญาต) ผู้เขียนจะออกแบบใหม่ -->
 
 ::: {.content-visible when-format="html"}
-![](figures/cover-placeholder.svg){width="260" fig-align="left" style="float:right; margin: 0 0 1rem 1.5rem; box-shadow: 0 4px 14px rgba(0,0,0,.25);" fig-alt="Placeholder book cover"}
+![](figures/cover.png){width="260" fig-align="left" style="float:right; margin: 0 0 1rem 1.5rem; box-shadow: 0 4px 14px rgba(0,0,0,.25);" fig-alt="Book cover: a rice plant with leaf lesions and epidemic model equations on a dark green background"}
 :::
 
 ยินดีต้อนรับสู่ฉบับออนไลน์ของ **ระบาดวิทยาโรคข้าว: หลักการ การวิเคราะห์ และการประยุกต์ใช้** ตำราภาษาไทยที่ว่าด้วยการพัฒนาของโรคข้าวในเวลาและระยะทาง ตั้งแต่การวัดโรคไปจนถึงการประเมินความเสียหายของผลผลิต พร้อมตัวอย่างวิเคราะห์ด้วยภาษา R ที่ผู้อ่านรันตามได้ทุกบท
