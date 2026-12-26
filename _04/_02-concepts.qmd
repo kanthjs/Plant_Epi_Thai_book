@@ -18,15 +18,58 @@
 
 ### เส้นการพัฒนาของโรค {#sec-tf-dpc}
 
-การอินทิเกรตอัตราสัมบูรณ์ให้ $y$ [คือ $y(t)$] เป็นฟังก์ชันของ $t$ กราฟ $y$ กับ $t$ ของโมเดลหนึ่งคือเส้นการพัฒนาของโรคเชิงทฤษฎีตามโมเดลและค่าพารามิเตอร์ที่สมมุติ ส่วนกราฟของ $y$ ที่สังเกตได้กับ $t$ คือเส้นการพัฒนาของโรคที่สังเกตได้ @fig-temporal-dpc-examples แสดงเส้นที่สังเกตได้จากเชื้อโรค พืชอาศัย และสภาพทางชีวภาพและสิ่งแวดล้อมหลากหลาย หลายเส้นในกรอบเดียวกันคือระบบเชื้อ–พืชเดียวกันภายใต้ทรีตเมนต์ พันธุ์ หรือสภาพต่างกัน ตัวอย่างเหล่านี้เลือกมาเพื่อแสดงความหลากหลายของเส้น และเน้นว่าหลายเส้นคล้ายกันมาก สเกลเวลามีตั้งแต่วันจนถึงปี และ disease intensity อาจเป็น incidence หรือ severity หรือมาจากสเกลให้คะแนนโรคที่แปลงสเกลแล้ว (โรคเหี่ยวฟิวซาเรียมของถั่วลูกไก่) @sec-measurement อภิปรายวิธีประเมินโรคโดยละเอียด
+การอินทิเกรตอัตราสัมบูรณ์ให้ $y$ [คือ $y(t)$] เป็นฟังก์ชันของ $t$ กราฟ $y$ กับ $t$ ของโมเดลหนึ่งคือเส้นการพัฒนาของโรคเชิงทฤษฎีตามโมเดลและค่าพารามิเตอร์ที่สมมุติ ส่วนกราฟของ $y$ ที่สังเกตได้กับ $t$ คือเส้นการพัฒนาของโรคที่สังเกตได้ @fig-temporal-dpc-examples แสดงเส้นจำลองจากข้อมูลสมมติ ซึ่งเลียนแบบรูปร่างของเส้นที่มีรายงานในระบบเชื้อ–พืชหกระบบ (Vanderplank, 1963; Sserubombwe et al., 2001; Landa et al., 2001; Almeida et al., 1994; Swinton and Gilligan, 1996; Ngugi et al., 2001) หลายเส้นในกรอบเดียวกันคือระบบเชื้อ–พืชเดียวกันภายใต้ทรีตเมนต์ พันธุ์ หรือสภาพต่างกัน ตัวอย่างเหล่านี้เลือกมาเพื่อแสดงความหลากหลายของเส้น และเน้นว่าหลายเส้นคล้ายกันมาก สเกลเวลามีตั้งแต่วันจนถึงปี และ disease intensity อาจเป็น incidence หรือ severity หรือมาจากสเกลให้คะแนนโรคที่แปลงสเกลแล้ว (โรคเหี่ยวฟิวซาเรียมของถั่วลูกไก่) @sec-measurement อภิปรายวิธีประเมินโรคโดยละเอียด
 
-![Example disease progress curves from several pathosystems: severity of potato late blight (*Phytophthora infestans*) for three treatments (data from 1954, reported in Vanderplank, 1963); incidence of cassava mosaic in Africa (Sserubombwe et al., 2001); intensity of Fusarium wilt of chickpea at different inoculum densities, from an ordinal scale converted to 0–1 (Landa et al., 2001); incidence of soybean bud blight caused by tobacco streak virus (Almeida et al., 1994); incidence of Dutch elm disease in the UK (Swinton and Gilligan, 1996); severity of sorghum anthracnose and leaf blight (Ngugi et al., 2001). Reproduced from Madden et al. (2007, Fig. 4.1).](figures/ch04/fig4-img01.png){#fig-temporal-dpc-examples}
+```{r}
+#| label: fig-temporal-dpc-examples
+#| echo: false
+#| fig-cap: "Simulated disease progress curves illustrating shapes typical of six pathosystems (hypothetical data; not observations from the cited studies). Curves were generated from logistic, Gompertz and monomolecular models with parameter values chosen for illustration; the Dutch elm disease curve combines an increase with a later decline that mimics replanting of healthy trees. Points mark assessment times, and line types and symbols distinguish treatments, cultivars or conditions (A, B, C) within a panel. Time scales differ among panels."
+#| fig-alt: "Six panels of simulated disease progress curves. Potato late blight rises in S shapes to 1. Cassava mosaic levels off at 0.9, 0.45 and 0.1. Fusarium wilt of chickpea levels off between 0.45 and 0.95. Soybean bud blight rises quickly and then slows, without an S shape. Dutch elm disease rises to about 0.35 and then declines slightly. Sorghum foliar disease levels off below 0.4."
+#| fig-width: 7
+#| fig-height: 8
+library(tidyverse)
 
-<!-- พี่ต้นข้าว: ภาพนี้ยังเป็นภาพสแกนจากต้นฉบับ เพราะไม่มีข้อมูลดิบของทั้งหกระบบ และบทที่ 5 อ้างถึงภาพนี้
-     ทางเลือก: (1) คงไว้พร้อมขออนุญาตลิขสิทธิ์ (2) แทนด้วยเส้นจากข้อมูลเปิด เช่น epifitter::PowderyMildew หรือข้อมูลโรคข้าวของน้องกันต์เอง
-     พี่แปลคำบรรยายภาพเป็นภาษาอังกฤษตามกฎ และย้ายรายการโรคจาก blockquote ในร่างเดิมเข้ามาไว้ในคำบรรยายภาพ -->
+# Curve shapes: K = upper asymptote, y0 = initial level, r = rate, lag = onset time
+logis <- \(t, K, y0, r) K / (1 + ((K - y0) / y0) * exp(-r * t))
+gomp  <- \(t, K, y0, r) K * exp(log(y0 / K) * exp(-r * t))
+mono  <- \(t, K, r, lag) K * (1 - exp(-r * pmax(t - lag, 0)))
 
-เส้นการพัฒนาของโรคจำนวนมาก (แต่ไม่ทั้งหมด) มีรูปซิกมอยด์ (sigmoid) หรือ "ตัวเอสเอียง" ซึ่งมีเหตุผลทางชีววิทยาดังจะชัดเจนต่อไป ข้อมูลโรคใบไหม้มันฝรั่งตีพิมพ์ครั้งแรกในปี 1954 และ Vanderplank (1963) ใช้ในหนังสือคลาสสิกของเขา (ดูเส้นสมมุติใน @sec-intro ด้วย) ส่วนเส้นอื่นตีพิมพ์หลังปี 2000 ซึ่งแสดงว่าเส้นการพัฒนาของโรคยังมีประโยชน์ในระบาดวิทยา เส้นส่วนใหญ่เพิ่มขึ้นอย่างเดียว (monotonically) สู่ค่าสูงสุดซึ่งอาจเป็น 1 (100%) หรือต่ำกว่า เส้นของโรคดัตช์เอล์ม (Dutch elm disease) ขึ้นถึงค่าสูงสุดแล้วลดลงเล็กน้อย เนื่องจากพลวัตของประชากรพืชอาศัย คือการปลูกต้นเอล์มที่ปลอดโรคทดแทน ซึ่งเป็นหัวข้อใน @sec-theoretical-temporal แม้พืชอาศัยในตัวอย่างอื่นไม่จำเป็นต้องคงที่ แต่ผลของพลวัตพืชอาศัยเห็นชัดที่สุดในโรคดัตช์เอล์ม
+panels <- c("Potato late blight\n(severity; days)", "Cassava mosaic\n(incidence; months)",
+            "Fusarium wilt of chickpea\n(rescaled rating; days)", "Soybean bud blight\n(incidence; days)",
+            "Dutch elm disease\n(incidence; years)", "Sorghum foliar disease\n(severity; days)")
+
+dpc_examples <- bind_rows(
+  expand_grid(panel = panels[1], tibble(case = c("A", "B", "C"), r = c(0.30, 0.20, 0.15)), t = seq(0, 84, 7)) |>
+    mutate(y = logis(t, 1, 0.0005, r)),
+  expand_grid(panel = panels[2], tibble(case = c("A", "B", "C"), K = c(0.90, 0.45, 0.10), r = c(1.6, 1.2, 1.0)), t = 0:9) |>
+    mutate(y = logis(t, K, 0.005, r)),
+  expand_grid(panel = panels[3], tibble(case = c("A", "B", "C"), K = c(0.95, 0.75, 0.45), r = c(0.12, 0.10, 0.09)), t = seq(0, 60, 5)) |>
+    mutate(y = gomp(t, K, 0.0001, r)),
+  expand_grid(panel = panels[4], tibble(case = c("A", "B", "C"), r = c(0.030, 0.018, 0.010), lag = c(10, 15, 20)), t = seq(0, 60, 10)) |>
+    mutate(y = mono(t, 1, r, lag)),
+  tibble(panel = panels[5], case = "A", t = 0:9) |>
+    mutate(y = logis(t, 0.40, 0.05, 0.8) * exp(-0.12 * pmax(t - 5, 0))),
+  expand_grid(panel = panels[6], tibble(case = c("A", "B"), K = c(0.35, 0.20), r = c(0.10, 0.07)), t = seq(0, 70, 7)) |>
+    mutate(y = gomp(t, K, 0.0005, r))
+) |>
+  mutate(panel = factor(panel, levels = panels))
+
+ggplot(dpc_examples, aes(t, y, linetype = case, shape = case)) +
+  geom_line() +
+  geom_point(size = 1.6) +
+  facet_wrap(~ panel, ncol = 2, scales = "free_x") +
+  scale_x_continuous(breaks = \(x) { b <- pretty(x); b[b == round(b)] }) +
+  scale_y_continuous(limits = c(0, 1)) +
+  labs(x = "Time (unit shown in panel title)", y = "Disease intensity (y)",
+       linetype = "Condition", shape = "Condition") +
+  theme_minimal(base_family = "Google Sans") +
+  theme(legend.position = "bottom")
+```
+
+<!-- พี่ต้นข้าว (26 ธ.ค. 2026): วาดใหม่ด้วยเส้นจำลองแทนภาพสแกน fig4-img01 เพราะไม่มีข้อมูลดิบ ค่าพารามิเตอร์เลือกเพื่อการสาธิต
+     ถ้าน้องกันต์มีข้อมูลโรคข้าวจริง แทนกรอบใดกรอบหนึ่งได้ -->
+
+เส้นการพัฒนาของโรคจำนวนมาก (แต่ไม่ทั้งหมด) มีรูปซิกมอยด์ (sigmoid) หรือ "ตัวเอสเอียง" ซึ่งมีเหตุผลทางชีววิทยาดังจะชัดเจนต่อไป Vanderplank (1963) ใช้ข้อมูลโรคใบไหม้มันฝรั่งที่ตีพิมพ์ครั้งแรกในปี 1954 เป็นตัวอย่างในหนังสือคลาสสิกของเขา (ดูเส้นสมมุติใน @fig-intro-dpc ด้วย) เส้นส่วนใหญ่ใน @fig-temporal-dpc-examples เพิ่มขึ้นอย่างเดียว (monotonically) สู่ค่าสูงสุดซึ่งอาจเป็น 1 (100%) หรือต่ำกว่า เส้นของโรคดัตช์เอล์ม (Dutch elm disease) ขึ้นถึงค่าสูงสุดแล้วลดลงเล็กน้อย เนื่องจากพลวัตของประชากรพืชอาศัย คือการปลูกต้นเอล์มที่ปลอดโรคทดแทน ซึ่งเป็นหัวข้อใน @sec-theoretical-temporal แม้พืชอาศัยในตัวอย่างอื่นไม่จำเป็นต้องคงที่ แต่ผลของพลวัตพืชอาศัยเห็นชัดที่สุดในโรคดัตช์เอล์ม
 
 ## การระบาดเกิดขึ้นได้อย่างไร {#sec-tf-how}
 

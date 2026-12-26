@@ -65,7 +65,31 @@
 
 เมื่อนำค่า $y$ มาพล็อตกราฟเทียบกับเวลา $t$ เราจะได้กราฟการพัฒนาของโรค (Disease progress curve) ที่มีหน้าตาเป็นตัวเอส (**S-shaped curve**) ดังแสดงใน @fig-intro-dpc ซึ่งเป็นรูปแบบคลาสสิกของโรคที่ลามจากต้นสู่ต้นหรือใบสู่ใบ
 
-![กราฟจำลองการเติบโตของการระบาด (Disease progress curve) ของโรคใบไหม้มันฝรั่งที่เริ่มต้นจากแผลเพียงแผลเดียวในแปลงที่มีพืช 4 ล้านต้น: (บน) สัดส่วนของพื้นที่ใบที่เป็นโรค $y$ และ (ล่าง) การแปลงค่าเป็นลอการิทึมธรรมชาติ $\ln(y)$](figures/ch01/fig1-1.png){#fig-intro-dpc}
+```{r}
+#| label: fig-intro-dpc
+#| echo: false
+#| fig-cap: "Simulated disease progress curve for potato late blight starting from a single lesion in a field of 4 million plants, drawn from the logistic model with y(0) = 2.5e-10 and a doubling time of 2 days (hypothetical epidemic). Top: disease intensity as a proportion of leaf area (y). Bottom: natural logarithm of y. The dashed vertical line marks day 44, when there is on average one lesion per plant (y = 0.001)."
+#| fig-alt: "Two stacked line graphs over 90 days. The top curve stays near zero until about day 50 and then rises in an S shape to 1 by about day 80. The bottom curve, on a log scale, rises in a straight line from about -22 and levels off near 0 after about day 65."
+#| fig-width: 6
+#| fig-height: 5.5
+library(tidyverse)
+
+y0 <- 0.001 / 4e6   # one lesion (0.1% of one plant) among 4 million plants
+r  <- log(2) / 2    # rate giving a doubling time of 2 days
+
+tibble(t = seq(0, 90, by = 0.25)) |>
+  mutate(y = 1 / (1 + ((1 - y0) / y0) * exp(-r * t)), log_y = log(y)) |>
+  pivot_longer(c(y, log_y), names_to = "scale", values_to = "value") |>
+  mutate(scale = factor(scale, levels = c("y", "log_y"),
+                        labels = c("Disease intensity (y)", "Natural log of intensity, ln(y)"))) |>
+  ggplot(aes(t, value)) +
+  geom_vline(xintercept = 44, linetype = "dashed", colour = "grey50") +
+  geom_line(linewidth = 0.8) +
+  facet_wrap(~ scale, ncol = 1, scales = "free_y") +
+  scale_x_continuous(breaks = seq(0, 90, by = 10)) +
+  labs(x = "Time (days)", y = NULL) +
+  theme_minimal(base_family = "Google Sans")
+```
 
 สังเกตได้ว่า ณ จุดที่มีแผลเฉลี่ยต้นละ 1 แผล ($y = 0.001$) เส้นกราฟแทบจะยังนอนติดแกนศูนย์อยู่เลย ในสถานการณ์จริง นี่คือระดับที่เกษตรกรหรือคนสำรวจแปลงจะเริ่ม "สังเกตเห็น" โรคเป็นครั้งแรก เพราะต้นที่มีแผลก็จะมีแค่ไม่กี่ต้น และต้นส่วนใหญ่ในแปลงยังดูเขียวสดไร้ร่องรอย ถ้าไม่เพ่งมองอย่างละเอียดจริง ๆ แทบไม่มีทางรู้เลยว่ามีเชื้อแฝงอยู่จนกระทั่ง disease intensity ไต่ไปถึง 0.001
 
